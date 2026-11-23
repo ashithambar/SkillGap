@@ -1,5 +1,32 @@
 
+import { useNavigate } from 'react-router-dom'
+
 function Dashboard() {
+  const navigate = useNavigate()
+
+  async function handleLogout() {
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/auth/logout',
+        {
+          method: 'POST',
+          credentials: 'include'
+        }
+      )
+
+      const data = await response.json()
+
+      if (response.ok) {
+        navigate('/login')
+      } else {
+        console.error(data.message)
+      }
+
+    } catch (error) {
+      console.error('Unable to logout:', error)
+    }
+  }
+
   return (
     <div className="dashboard-page">
       <aside className="dashboard-sidebar">
@@ -20,7 +47,10 @@ function Dashboard() {
         <div className="sidebar-bottom">
           <a href="#profile">My Profile</a>
           <a href="#settings">Settings</a>
-          <a href="/">Logout</a>
+
+          <button type="button" onClick={handleLogout}>
+            Logout
+          </button>
         </div>
       </aside>
 

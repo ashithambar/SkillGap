@@ -41,9 +41,8 @@ def register():
 
     if not re.match(r"^[\w.-]+@[\w.-]+\.\w+$", email):
         return jsonify({
-            "message": "Please enter a valid email address!"
-        }), 400
-
+        "message": "Please enter a valid email address!"
+    }), 400
     connection = None
     cursor = None
 
@@ -144,7 +143,6 @@ def login():
                 "message": "Invalid email or password!"
             }), 401
 
-        # Create a session for the logged-in user
         session.clear()
         session["user_id"] = user[0]
 
@@ -226,6 +224,8 @@ def check_session():
 
         if connection:
             connection.close()
+
+
 # LOGOUT
 @auth_bp.route("/api/auth/logout", methods=["POST"])
 def logout():
