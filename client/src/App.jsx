@@ -5,6 +5,8 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ResumeUpload from './pages/ResumeUpload.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+
 import { useEffect, useState } from 'react'
 function LandingPage() {
   const [backendMessage, setBackendMessage] = useState('Checking backend...')
@@ -268,10 +270,25 @@ function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<Dashboard />} /><Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/resume/upload" element={<ResumeUpload />} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/resume/upload"
+        element={
+          <ProtectedRoute>
+            <ResumeUpload />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   )
 }
-
 export default App
