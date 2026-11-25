@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+
 function formatFileSize(bytes) {
   if (bytes < 1024 * 1024) {
     return `${(bytes / 1024).toFixed(1)} KB`
@@ -7,38 +8,42 @@ function formatFileSize(bytes) {
 
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 }
+
 function ResumeUpload() {
   const [selectedFile, setSelectedFile] = useState(null)
   const [error, setError] = useState('')
   const [isDragging, setIsDragging] = useState(false)
   const [notice, setNotice] = useState('')
-function handleFile(file) {
-  if (!file) return
+  const [isUploading, setIsUploading] = useState(false)
 
-  const isPDF =
-    file.type === 'application/pdf' ||
-    file.name.toLowerCase().endsWith('.pdf')
+  // Validate the selected file
+  function handleFile(file) {
+    if (!file) return
 
-  if (!isPDF) {
-    setError('Please select a PDF file.')
-    setSelectedFile(null)
-    return
+    const isPDF =
+      file.type === 'application/pdf' ||
+      file.name.toLowerCase().endsWith('.pdf')
+
+    if (!isPDF) {
+      setError('Please select a PDF file.')
+      setSelectedFile(null)
+      return
+    }
+
+    const maxSize = 5 * 1024 * 1024
+
+    if (file.size > maxSize) {
+      setError('File size must be 5 MB or less.')
+      setSelectedFile(null)
+      return
+    }
+
+    setError('')
+    setNotice('')
+    setSelectedFile(file)
   }
 
-  const maxSize = 5 * 1024 * 1024
-
-  if (file.size > maxSize) {
-    setError('File size must be 5 MB or less.')
-    setSelectedFile(null)
-    return
-  }
-
- setError('')
-setNotice('')
-setSelectedFile(file)
-}
-
-
+  // Handle drag and drop
   function handleDrop(event) {
     event.preventDefault()
     setIsDragging(false)
@@ -47,19 +52,60 @@ setSelectedFile(file)
     handleFile(file)
   }
 
- function handleRemove() {
-  setSelectedFile(null)
-  setError('')
+  // Remove selected file
+  function handleRemove() {
+    setSelectedFile(null)
+    setError('')
+    setNotice('')
 
-  const fileInput = document.getElementById('resume')
+    const fileInput = document.getElementById('resume')
 
-  if (fileInput) {
-    fileInput.value = ''
+    if (fileInput) {
+      fileInput.value = ''
+    }
   }
-}
+
+  // Upload resume to Flask backend
+  async function handleUpload() {
+    if (!selectedFile) {
+      setError('Please select a resume first.')
+      return
+    }
+
+    setIsUploading(true)
+    setError('')
+    setNotice('')
+
+    const formData = new FormData()
+    formData.append('resume', selectedFile)
+
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/resume/upload',
+        {
+          method: 'POST',
+          credentials: 'include',
+          body: formData
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Resume upload failed.')
+      }
+
+      setNotice(data.message)
+    } catch (error) {
+      setError(error.message || 'Something went wrong.')
+    } finally {
+      setIsUploading(false)
+    }
+  }
 
   return (
     <div className="dashboard-page">
+
       <aside className="dashboard-sidebar">
         <a href="/" className="logo">
           Skill<span>Gap</span>
@@ -67,9 +113,11 @@ setSelectedFile(file)
 
         <nav className="dashboard-nav">
           <a href="/dashboard">Dashboard</a>
+
           <a href="/resume/upload" className="active">
             Resume Analysis
           </a>
+
           <a href="#skills">Skill Analysis</a>
           <a href="#career">Career Roles</a>
           <a href="#learning">Learning Recommendations</a>
@@ -85,16 +133,22 @@ setSelectedFile(file)
       </aside>
 
       <main className="dashboard-main">
+
         <header className="dashboard-header">
           <div>
-            <p className="dashboard-label">CAREER DEVELOPMENT</p>
+            <p className="dashboard-label">
+              CAREER DEVELOPMENT
+            </p>
+
             <h1>Resume Analysis</h1>
           </div>
         </header>
 
         <section className="dashboard-welcome">
           <p>START YOUR JOURNEY</p>
+
           <h2>Let's understand your skills.</h2>
+
           <p>
             Upload your resume to identify your skills,
             understand your strengths and discover
@@ -106,14 +160,18 @@ setSelectedFile(file)
           <h2>Upload Your Resume</h2>
 
           <div className="dashboard-empty">
+
             <h3>Choose your resume</h3>
+
             <p>
               Drag and drop your PDF resume here,
               or browse your files.
             </p>
 
             <div
-              className={`resume-upload-area ${isDragging ? 'dragging' : ''}`}
+              className={`resume-upload-area ${
+                isDragging ? 'dragging' : ''
+              }`}
               onDragOver={(event) => {
                 event.preventDefault()
                 setIsDragging(true)
@@ -124,9 +182,13 @@ setSelectedFile(file)
               <div className="upload-icon">↑</div>
 
               <p>Drag and drop your resume here</p>
+
               <span>PDF files only</span>
 
-              <label htmlFor="resume" className="upload-button">
+              <label
+                htmlFor="resume"
+                className="upload-button"
+              >
                 Browse Files
               </label>
 
@@ -140,41 +202,58 @@ setSelectedFile(file)
               />
             </div>
 
-{error && <p className="upload-error">{error}</p>}
+            {error && (
+              <p className="upload-error">
+                {error}
+              </p>
+            )}
 
-{selectedFile && (
-  <div className="selected-file">
-    <div className="file-info">
-      <span className="file-icon">PDF</span>
+            {selectedFile && (
+              <div className="selected-file">
 
-      <div>
-        <strong>{selectedFile.name}</strong>
-        <p>{formatFileSize(selectedFile.size)}</p>
-      </div>
-    </div>
+                <div className="file-info">
+                  <span className="file-icon">PDF</span>
 
-    <button type="button" onClick={handleRemove}>
-      Remove
-    </button>
-  </div>
-)}
+                  <div>
+                    <strong>{selectedFile.name}</strong>
 
-<button
-  type="button"
-  className="analyze-button"
-  disabled={!selectedFile}
-  onClick={() => {
-    setError('')
-    setNotice('Resume analysis will be available after backend integration.')
-  }}
->
-  Analyze Resume
-</button>
+                    <p>
+                      {formatFileSize(selectedFile.size)}
+                    </p>
+                  </div>
+                </div>
 
-{notice && <p className="upload-notice">{notice}</p>}
+                <button
+                  type="button"
+                  onClick={handleRemove}
+                  disabled={isUploading}
+                >
+                  Remove
+                </button>
+
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="analyze-button"
+              disabled={!selectedFile || isUploading}
+              onClick={handleUpload}
+            >
+              {isUploading
+                ? 'Uploading...'
+                : 'Analyze Resume'}
+            </button>
+
+            {notice && (
+              <p className="upload-notice">
+                {notice}
+              </p>
+            )}
 
           </div>
         </section>
+
       </main>
     </div>
   )

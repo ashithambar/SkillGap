@@ -30,13 +30,33 @@ function Dashboard() {
   return (
     <div className="dashboard-page">
       <aside className="dashboard-sidebar">
+
         <a href="/" className="logo">
           Skill<span>Gap</span>
         </a>
 
         <nav className="dashboard-nav">
-          <a href="/dashboard" className="active">Dashboard</a>
-          <a href="#resume">Resume Analysis</a>
+          <a
+            href="/dashboard"
+            className="active"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/dashboard')
+            }}
+          >
+            Dashboard
+          </a>
+
+          <a
+            href="/resume/upload"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/resume/upload')
+            }}
+          >
+            Resume Analysis
+          </a>
+
           <a href="#skills">Skill Analysis</a>
           <a href="#career">Career Roles</a>
           <a href="#learning">Learning Recommendations</a>
@@ -52,9 +72,11 @@ function Dashboard() {
             Logout
           </button>
         </div>
+
       </aside>
 
       <main className="dashboard-main">
+
         <header className="dashboard-header">
           <div>
             <p className="dashboard-label">YOUR WORKSPACE</p>
@@ -69,7 +91,9 @@ function Dashboard() {
 
         <section className="dashboard-welcome">
           <p>WELCOME TO SKILLGAP</p>
+
           <h2>Build your career with confidence.</h2>
+
           <p>
             Understand your skills, discover career opportunities,
             and create a learning path towards your goals.
@@ -81,13 +105,19 @@ function Dashboard() {
 
           <div className="dashboard-empty">
             <h3>Your career analysis starts here.</h3>
+
             <p>
               Upload your resume to begin identifying your skills
               and discovering opportunities for growth.
             </p>
-            <span className="coming-soon">
-              Resume upload will be available in the next step.
-            </span>
+
+            <button
+              type="button"
+              className="analyze-button"
+              onClick={() => navigate('/resume/upload')}
+            >
+              Upload Your Resume
+            </button>
           </div>
         </section>
 
@@ -96,12 +126,14 @@ function Dashboard() {
 
           <div className="dashboard-empty">
             <h3>No activity yet</h3>
+
             <p>
               Your resume analyses and career recommendations
               will appear here.
             </p>
           </div>
         </section>
+
       </main>
     </div>
   )

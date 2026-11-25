@@ -7,12 +7,14 @@ from dotenv import load_dotenv
 
 from routes.auth import auth_bp
 from routes.health import health_bp
+from routes.resume import resume_bp
 
 # Load environment variables from server/.env
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 app = Flask(__name__)
-
+# Resume upload configuration
+app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 # Configure session security
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
@@ -32,6 +34,7 @@ def home():
 
 app.register_blueprint(health_bp)
 app.register_blueprint(auth_bp)
+app.register_blueprint(resume_bp)
 
 
 if __name__ == "__main__":

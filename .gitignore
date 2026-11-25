@@ -1,11 +1,17 @@
+# Python
 __pycache__/
 *.py[cod]
-.venv/
 venv/
+
+# Environment variables
 .env
-*.log
-.DS_Store
+
+# IDE
 .vscode/
 .idea/
 
+# Backend virtual environment
 server/venv/
+
+# Uploaded resumes
+server/uploads/
