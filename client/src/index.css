@@ -1,17 +1,16 @@
-
 :root {
   /* SkillGap brand colors */
-  --color-primary: #C04473;
-  --color-pink-light: #FAC6DA;
-  --color-background: #FEFCFB;
-  --color-teal-light: #8EC2CE;
-  --color-teal-dark: #3D717E;
+  --color-primary: #457b9d;
+  --color-pink-light: #a8dadc;
+  --color-background: #f7fbfc;
+  --color-teal-light: #a8dadc;
+  --color-teal-dark: #003049;
 
   /* Supporting colors */
-  --color-text: #292B2D;
-  --color-text-muted: #73777B;
+  --color-text: #003049;
+  --color-text-muted: #617985;
   --color-surface: #FFFFFF;
-  --color-border: #EAE5E5;
+  --color-border: #dce8ec;
 
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--color-text);
