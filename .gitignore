@@ -15,3 +15,6 @@ server/venv/
 
 # Uploaded resumes
 server/uploads/
+
+# Backup files
+*.backup

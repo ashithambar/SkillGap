@@ -60,7 +60,7 @@ main {
 
 .nav-button:hover,
 .primary-button:hover {
-  background: #a93662;
+  background: #003049;
 }
 
 /* Hero section */
@@ -832,7 +832,7 @@ main {
 .dashboard-welcome {
   padding: 38px;
   border-radius: 12px;
-  background: #F9EDF2;
+  background: #e5f2f4;
   margin-bottom: 35px;
 }
 
@@ -951,14 +951,14 @@ main {
   padding: 42px 20px;
   border: 2px dashed var(--color-teal-light);
   border-radius: 12px;
-  background: #fffafb;
+  background: #f7fbfc;
   text-align: center;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .resume-upload-area.dragging {
   border-color: var(--color-primary);
-  background: #fff0f5;
+  background: #e5f2f4;
 }
 
 .upload-icon {
@@ -1061,7 +1061,7 @@ main {
   height: 48px;
   flex-shrink: 0;
   border-radius: 7px;
-  background: #fce8ef;
+  background: #e5f2f4;
   color: var(--color-primary);
   font-size: 12px;
   font-weight: 700;
@@ -1092,7 +1092,7 @@ main {
 }
 
 .selected-file button:hover {
-  background: #fff0f5;
+  background: #e5f2f4;
 }
 
 /* Analyze resume button */
@@ -1117,7 +1117,7 @@ main {
 }
 
 .analyze-button:disabled {
-  background: #d9b4c2;
+  background: #a8dadc;
   cursor: not-allowed;
   opacity: 0.7;
 }

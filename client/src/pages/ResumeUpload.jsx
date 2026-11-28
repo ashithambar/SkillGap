@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function formatFileSize(bytes) {
   if (bytes < 1024 * 1024) {
@@ -10,13 +11,14 @@ function formatFileSize(bytes) {
 }
 
 function ResumeUpload() {
+  const navigate = useNavigate()
+
   const [selectedFile, setSelectedFile] = useState(null)
   const [error, setError] = useState('')
   const [isDragging, setIsDragging] = useState(false)
   const [notice, setNotice] = useState('')
   const [isUploading, setIsUploading] = useState(false)
 
-  // Validate the selected file
   function handleFile(file) {
     if (!file) return
 
@@ -43,7 +45,6 @@ function ResumeUpload() {
     setSelectedFile(file)
   }
 
-  // Handle drag and drop
   function handleDrop(event) {
     event.preventDefault()
     setIsDragging(false)
@@ -52,7 +53,6 @@ function ResumeUpload() {
     handleFile(file)
   }
 
-  // Remove selected file
   function handleRemove() {
     setSelectedFile(null)
     setError('')
@@ -65,7 +65,6 @@ function ResumeUpload() {
     }
   }
 
-  // Upload resume to Flask backend
   async function handleUpload() {
     if (!selectedFile) {
       setError('Please select a resume first.')
@@ -103,6 +102,26 @@ function ResumeUpload() {
     }
   }
 
+  async function handleLogout() {
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/auth/logout',
+        {
+          method: 'POST',
+          credentials: 'include'
+        }
+      )
+
+      if (response.ok) {
+        navigate('/login')
+      } else {
+        console.error('Unable to logout.')
+      }
+    } catch (error) {
+      console.error('Logout error:', error)
+    }
+  }
+
   return (
     <div className="dashboard-page">
 
@@ -112,13 +131,27 @@ function ResumeUpload() {
         </a>
 
         <nav className="dashboard-nav">
-          <a href="/dashboard">Dashboard</a>
+          <a href="/dashboard" onClick={(e) => {
+            e.preventDefault()
+            navigate('/dashboard')
+          }}>
+            Dashboard
+          </a>
 
-          <a href="/resume/upload" className="active">
+          <a href="/resume/upload" className="active" onClick={(e) => {
+            e.preventDefault()
+            navigate('/resume/upload')
+          }}>
             Resume Analysis
           </a>
 
-          <a href="#skills">Skill Analysis</a>
+          <a href="/skills" onClick={(e) => {
+            e.preventDefault()
+            navigate('/skills')
+          }}>
+            Skill Analysis
+          </a>
+
           <a href="#career">Career Roles</a>
           <a href="#learning">Learning Recommendations</a>
           <a href="#roadmap">Career Roadmap</a>
@@ -128,7 +161,10 @@ function ResumeUpload() {
         <div className="sidebar-bottom">
           <a href="#profile">My Profile</a>
           <a href="#settings">Settings</a>
-          <a href="/">Logout</a>
+
+          <button type="button" onClick={handleLogout}>
+            Logout
+          </button>
         </div>
       </aside>
 

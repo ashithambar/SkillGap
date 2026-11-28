@@ -57,7 +57,16 @@ function Dashboard() {
             Resume Analysis
           </a>
 
-          <a href="#skills">Skill Analysis</a>
+          <a
+            href="/skills"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/skills')
+            }}
+          >
+            Skill Analysis
+          </a>
+
           <a href="#career">Career Roles</a>
           <a href="#learning">Learning Recommendations</a>
           <a href="#roadmap">Career Roadmap</a>

@@ -1,23 +1,31 @@
 
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
+
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ResumeUpload from './pages/ResumeUpload.jsx'
+import SkillAnalysis from './pages/SkillAnalysis.jsx'
+
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 import { useEffect, useState } from 'react'
+
 function LandingPage() {
   const [backendMessage, setBackendMessage] = useState('Checking backend...')
+
   useEffect(() => {
-    fetch('http://127.0.0.1:5000/api/health')    .then(response => response.json())
-    .then(data => setBackendMessage(data.message))
-    .catch(() => setBackendMessage('Backend connection failed'))
-}, [])
+    fetch('http://127.0.0.1:5000/api/health')
+      .then(response => response.json())
+      .then(data => setBackendMessage(data.message))
+      .catch(() => setBackendMessage('Backend connection failed'))
+  }, [])
+
   return (
     <main>
       <p>Backend Status: {backendMessage}</p>
+
       {/* Navigation */}
       <header className="navbar">
         <a href="/" className="logo">
@@ -127,7 +135,8 @@ function LandingPage() {
           </div>
         </div>
       </section>
-            {/* Features Section */}
+
+      {/* Features Section */}
       <section className="features-section" id="features">
         <div className="section-heading">
           <span className="hero-label">WHAT SKILLGAP OFFERS</span>
@@ -259,7 +268,6 @@ function LandingPage() {
           <p>Built to support your career growth.</p>
         </div>
       </footer>
-
     </main>
   )
 }
@@ -288,7 +296,17 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      <Route
+        path="/skills"
+        element={
+          <ProtectedRoute>
+            <SkillAnalysis />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   )
 }
+
 export default App
