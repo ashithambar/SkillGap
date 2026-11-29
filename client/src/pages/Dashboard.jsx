@@ -36,6 +36,7 @@ function Dashboard() {
         </a>
 
         <nav className="dashboard-nav">
+
           <a
             href="/dashboard"
             className="active"
@@ -67,19 +68,32 @@ function Dashboard() {
             Skill Analysis
           </a>
 
+          <a
+            href="/skill-gap"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/skill-gap')
+            }}
+          >
+            Skill Gap Report
+          </a>
+
           <a href="#career">Career Roles</a>
           <a href="#learning">Learning Recommendations</a>
           <a href="#roadmap">Career Roadmap</a>
           <a href="#reports">Reports</a>
+
         </nav>
 
         <div className="sidebar-bottom">
+
           <a href="#profile">My Profile</a>
           <a href="#settings">Settings</a>
 
           <button type="button" onClick={handleLogout}>
             Logout
           </button>
+
         </div>
 
       </aside>

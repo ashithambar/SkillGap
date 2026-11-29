@@ -7,6 +7,8 @@ import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ResumeUpload from './pages/ResumeUpload.jsx'
 import SkillAnalysis from './pages/SkillAnalysis.jsx'
+import SkillGapReport from './pages/SkillGapReport.jsx'
+
 
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 
@@ -272,6 +274,7 @@ function LandingPage() {
   )
 }
 
+
 function App() {
   return (
     <Routes>
@@ -302,6 +305,15 @@ function App() {
         element={
           <ProtectedRoute>
             <SkillAnalysis />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/skill-gap"
+        element={
+          <ProtectedRoute>
+            <SkillGapReport />
           </ProtectedRoute>
         }
       />

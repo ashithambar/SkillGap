@@ -9,6 +9,7 @@ from routes.auth import auth_bp
 from routes.health import health_bp
 from routes.resume import resume_bp
 from routes.skills import skills_bp
+from routes.skill_gap import skill_gap_bp
 
 # Load environment variables from server/.env
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
@@ -40,7 +41,7 @@ app.register_blueprint(health_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(resume_bp)
 app.register_blueprint(skills_bp)
-
+app.register_blueprint(skill_gap_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)
