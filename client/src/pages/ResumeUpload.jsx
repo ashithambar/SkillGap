@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 function formatFileSize(bytes) {
@@ -18,6 +18,79 @@ function ResumeUpload() {
   const [isDragging, setIsDragging] = useState(false)
   const [notice, setNotice] = useState('')
   const [isUploading, setIsUploading] = useState(false)
+  const [resumeFilename, setResumeFilename] = useState('')
+  const [skills, setSkills] = useState({
+    technicalSkills: [],
+    softSkills: [],
+    totalSkills: 0
+  })
+  const [skillsLoading, setSkillsLoading] = useState(true)
+  const [skillsError, setSkillsError] = useState('')
+  const [skillsMessage, setSkillsMessage] = useState('')
+  const skillsRequestId = useRef(0)
+
+  const fetchSkills = useCallback(async () => {
+    const requestId = ++skillsRequestId.current
+
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/skills',
+        {
+          credentials: 'include'
+        }
+      )
+
+      const data = await response.json()
+
+      if (response.status === 401) {
+        if (requestId === skillsRequestId.current) {
+          navigate('/login')
+        }
+        return
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Unable to retrieve skills.')
+      }
+
+      if (requestId !== skillsRequestId.current) return
+
+      const technicalSkills = data.technicalSkills || []
+      const softSkills = data.softSkills || []
+
+      setSkills({
+        technicalSkills,
+        softSkills,
+        totalSkills: data.totalSkills ?? (
+          technicalSkills.length + softSkills.length
+        )
+      })
+      setResumeFilename(data.filename || '')
+      setSkillsMessage(data.message || '')
+    } catch (skillsFetchError) {
+      if (requestId === skillsRequestId.current) {
+        setSkillsError(
+          skillsFetchError.message || 'Something went wrong.'
+        )
+      }
+    } finally {
+      if (requestId === skillsRequestId.current) {
+        setSkillsLoading(false)
+      }
+    }
+  }, [navigate])
+
+  const refreshSkills = useCallback(() => {
+    setSkillsLoading(true)
+    setSkillsError('')
+    return fetchSkills()
+  }, [fetchSkills])
+
+  useEffect(() => {
+    // State updates in fetchSkills occur after its asynchronous API response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchSkills()
+  }, [fetchSkills])
 
   function handleFile(file) {
     if (!file) return
@@ -90,11 +163,18 @@ function ResumeUpload() {
 
       const data = await response.json()
 
+      if (response.status === 401) {
+        navigate('/login')
+        return
+      }
+
       if (!response.ok) {
         throw new Error(data.message || 'Resume upload failed.')
       }
 
-      setNotice(data.message)
+      setNotice(data.message || 'Resume uploaded and analyzed successfully!')
+      setResumeFilename(data.filename || selectedFile.name)
+      await refreshSkills()
     } catch (error) {
       setError(error.message || 'Something went wrong.')
     } finally {
@@ -122,6 +202,22 @@ function ResumeUpload() {
     }
   }
 
+  function renderSkillList(skillList, emptyMessage) {
+    if (skillList.length === 0) {
+      return <p className="skill-empty">{emptyMessage}</p>
+    }
+
+    return (
+      <div className="detected-skills-list">
+        {skillList.map(skill => (
+          <div className="detected-skill" key={skill.skillId}>
+            <span>{skill.skillName}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="dashboard-page">
 
@@ -145,11 +241,11 @@ function ResumeUpload() {
             Resume Analysis
           </a>
 
-          <a href="/skills" onClick={(e) => {
+          <a href="/skill-gap" onClick={(e) => {
             e.preventDefault()
-            navigate('/skills')
+            navigate('/skill-gap')
           }}>
-            Skill Analysis
+            Skill Gap Report
           </a>
 
           <a href="#career">Career Roles</a>
@@ -288,6 +384,134 @@ function ResumeUpload() {
             )}
 
           </div>
+        </section>
+
+        <section className="dashboard-section">
+          <h2>Resume Analysis</h2>
+
+          <div className="dashboard-empty">
+            {isUploading ? (
+              <>
+                <h3>Analyzing your resume</h3>
+                <p>{selectedFile?.name}</p>
+              </>
+            ) : skillsLoading && !resumeFilename ? (
+              <p>Loading your latest resume analysis...</p>
+            ) : resumeFilename ? (
+              <>
+                <h3>
+                  {skillsLoading
+                    ? 'Resume analysis complete; updating detected skills.'
+                    : 'Resume analysis complete'}
+                </h3>
+                <p>
+                  Uploaded resume: <strong>{resumeFilename}</strong>
+                </p>
+                {notice && (
+                  <p className="upload-notice">{notice}</p>
+                )}
+                {skillsError && (
+                  <p className="upload-error">{skillsError}</p>
+                )}
+              </>
+            ) : skillsError ? (
+              <>
+                <h3>Unable to load resume analysis</h3>
+                <p>{skillsError}</p>
+              </>
+            ) : (
+              <>
+                <h3>No resume uploaded yet</h3>
+                <p>
+                  {skillsMessage ||
+                    'Upload a PDF resume to see its analysis.'}
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+
+        <section className="dashboard-section">
+          <h2>Detected Skills</h2>
+
+          {skillsLoading ? (
+            <div className="dashboard-empty">
+              <p>Loading your skills...</p>
+            </div>
+          ) : skillsError ? (
+            <div className="dashboard-empty">
+              <h3>Unable to load skills</h3>
+              <p>{skillsError}</p>
+              <button
+                type="button"
+                className="analyze-button"
+                onClick={refreshSkills}
+              >
+                Try Again
+              </button>
+            </div>
+          ) : !resumeFilename ? (
+            <div className="dashboard-empty">
+              <h3>No resume uploaded yet</h3>
+              <p>Upload a resume to discover your detected skills.</p>
+            </div>
+          ) : (
+            <>
+              <div className="skill-section-heading">
+                <div>
+                  <p className="dashboard-label">YOUR SKILL PROFILE</p>
+                  <h2>Detected skills</h2>
+                </div>
+                <span>
+                  {skills.totalSkills}{' '}
+                  {skills.totalSkills === 1 ? 'skill' : 'skills'}
+                </span>
+              </div>
+
+              <div className="skill-gap-details">
+                <section className="skill-gap-card">
+                  <div className="skill-section-heading">
+                    <div>
+                      <p className="dashboard-label">TECHNICAL KNOWLEDGE</p>
+                      <h2>Technical Skills</h2>
+                    </div>
+                    <span>{skills.technicalSkills.length} skills</span>
+                  </div>
+                  {renderSkillList(
+                    skills.technicalSkills,
+                    'No technical skills detected.'
+                  )}
+                </section>
+
+                <section className="skill-gap-card">
+                  <div className="skill-section-heading">
+                    <div>
+                      <p className="dashboard-label">PERSONAL STRENGTHS</p>
+                      <h2>Soft Skills</h2>
+                    </div>
+                    <span>{skills.softSkills.length} skills</span>
+                  </div>
+                  {renderSkillList(
+                    skills.softSkills,
+                    'No soft skills detected.'
+                  )}
+                </section>
+              </div>
+
+              <div className="skill-refresh">
+                <p>
+                  Analysis is based on your latest uploaded resume.
+                </p>
+                <button
+                  type="button"
+                  className="analyze-button"
+                  onClick={refreshSkills}
+                >
+                  Refresh Analysis
+                </button>
+              </div>
+            </>
+          )}
         </section>
 
       </main>

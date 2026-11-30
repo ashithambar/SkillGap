@@ -118,11 +118,11 @@ function SkillAnalysis() {
             Resume Analysis
           </a>
 
-          <a href="/skills" className="active" onClick={(e) => {
+          <a href="/skill-gap" onClick={(e) => {
             e.preventDefault()
-            navigate('/skills')
+            navigate('/skill-gap')
           }}>
-            Skill Analysis
+            Skill Gap Report
           </a>
 
           <a href="#career">Career Roles</a>

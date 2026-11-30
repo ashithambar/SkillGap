@@ -59,16 +59,6 @@ function Dashboard() {
           </a>
 
           <a
-            href="/skills"
-            onClick={(event) => {
-              event.preventDefault()
-              navigate('/skills')
-            }}
-          >
-            Skill Analysis
-          </a>
-
-          <a
             href="/skill-gap"
             onClick={(event) => {
               event.preventDefault()

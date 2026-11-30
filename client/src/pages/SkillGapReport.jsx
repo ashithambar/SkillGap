@@ -123,13 +123,6 @@ function SkillGapReport() {
             Resume Analysis
           </a>
 
-          <a href="/skills" onClick={e => {
-            e.preventDefault()
-            navigate('/skills')
-          }}>
-            Skill Analysis
-          </a>
-
           <a href="/skill-gap" className="active" onClick={e => {
             e.preventDefault()
             navigate('/skill-gap')

@@ -1,12 +1,11 @@
 
 import './App.css'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ResumeUpload from './pages/ResumeUpload.jsx'
-import SkillAnalysis from './pages/SkillAnalysis.jsx'
 import SkillGapReport from './pages/SkillGapReport.jsx'
 
 
@@ -302,11 +301,7 @@ function App() {
 
       <Route
         path="/skills"
-        element={
-          <ProtectedRoute>
-            <SkillAnalysis />
-          </ProtectedRoute>
-        }
+        element={<Navigate to="/resume/upload" replace />}
       />
 
       <Route
