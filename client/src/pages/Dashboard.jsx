@@ -68,7 +68,15 @@ function Dashboard() {
             Skill Gap Report
           </a>
 
-          <a href="#career">Career Roles</a>
+          <a
+  href="/career-roles"
+  onClick={(event) => {
+    event.preventDefault()
+    navigate('/career-roles')
+  }}
+>
+  Career Roles
+</a>
           <a href="#learning">Learning Recommendations</a>
           <a href="#roadmap">Career Roadmap</a>
           <a href="#reports">Reports</a>

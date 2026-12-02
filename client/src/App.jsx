@@ -7,7 +7,7 @@ import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ResumeUpload from './pages/ResumeUpload.jsx'
 import SkillGapReport from './pages/SkillGapReport.jsx'
-
+import CareerRoles from './pages/CareerRoles.jsx'
 
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 
@@ -27,7 +27,6 @@ function LandingPage() {
     <main>
       <p>Backend Status: {backendMessage}</p>
 
-      {/* Navigation */}
       <header className="navbar">
         <a href="/" className="logo">
           Skill<span>Gap</span>
@@ -45,7 +44,6 @@ function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section */}
       <section className="hero-section" id="home">
         <div className="hero-content">
           <span className="hero-label">
@@ -137,7 +135,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Features Section */}
       <section className="features-section" id="features">
         <div className="section-heading">
           <span className="hero-label">WHAT SKILLGAP OFFERS</span>
@@ -187,7 +184,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* How It Works Section */}
       <section className="how-section" id="how-it-works">
         <div className="section-heading">
           <span className="hero-label">HOW IT WORKS</span>
@@ -237,7 +233,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-brand">
@@ -272,7 +267,6 @@ function LandingPage() {
     </main>
   )
 }
-
 
 function App() {
   return (
@@ -309,6 +303,15 @@ function App() {
         element={
           <ProtectedRoute>
             <SkillGapReport />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/career-roles"
+        element={
+          <ProtectedRoute>
+            <CareerRoles />
           </ProtectedRoute>
         }
       />

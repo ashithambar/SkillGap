@@ -10,8 +10,10 @@ from routes.health import health_bp
 from routes.resume import resume_bp
 from routes.skills import skills_bp
 from routes.skill_gap import skill_gap_bp
+from routes.career_roles import career_roles_bp
 
-# Load environment variables from server/.env
+
+# Load environment variables
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 app = Flask(__name__)
@@ -19,7 +21,7 @@ app = Flask(__name__)
 # Resume upload configuration
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 
-# Configure session security
+# Session security
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
 if not app.config["SECRET_KEY"]:
@@ -42,6 +44,8 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(resume_bp)
 app.register_blueprint(skills_bp)
 app.register_blueprint(skill_gap_bp)
+app.register_blueprint(career_roles_bp)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
