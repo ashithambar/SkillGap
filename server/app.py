@@ -28,7 +28,14 @@ if not app.config["SECRET_KEY"]:
     raise RuntimeError("SECRET_KEY is missing from the .env file!")
 
 # Allow React to use session cookies
-CORS(app, supports_credentials=True)
+CORS(
+    app,
+    supports_credentials=True,
+    origins=[
+        "http://localhost:5173",
+        "http://localhost:5174"
+    ]
+)
 
 
 @app.route("/")

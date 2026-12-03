@@ -1360,3 +1360,128 @@ main {
   z-index: 2;
   width: 100%;
 }
+
+/* ================================
+   CAREER ROLES PAGE
+================================ */
+
+.career-roles-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f7fbfc;
+}
+
+.career-roles-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.career-roles-container > button {
+  padding: 10px 18px;
+  margin-bottom: 28px;
+  border: 1px solid #dce8ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #003049;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.career-roles-container > button:hover {
+  background: #e5f2f4;
+}
+
+.career-roles-container > h1 {
+  margin: 0 0 10px;
+  color: #003049;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.career-roles-container > p {
+  margin: 0 0 32px;
+  color: #617985;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.career-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.career-role-card {
+  padding: 26px;
+  border: 1px solid #dce8ec;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 48, 73, 0.04);
+}
+
+.career-role-card h2 {
+  margin: 0 0 12px;
+  color: #003049;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.career-role-card > p {
+  min-height: 48px;
+  margin: 0 0 22px;
+  color: #617985;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.career-role-card h3 {
+  margin: 0 0 14px;
+  color: #003049;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.career-role-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.career-role-skills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid #dce8ec;
+  border-radius: 20px;
+  background: #e5f2f4;
+  color: #003049;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .career-roles-page {
+    padding: 28px 5%;
+  }
+
+  .career-roles-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .career-role-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .career-roles-container > h1 {
+    font-size: 26px;
+  }
+
+  .career-role-card h2 {
+    font-size: 19px;
+  }
+}
